@@ -1,24 +1,23 @@
 import mongoose from 'mongoose';
 
-export interface IBookingData{
-    customerAuthId: string,
-    workerAuthId: string,
-    service: string[],
-    bookingDate: string,
-    bookingTime: string,
-    customerAddress: string,
-    customerPhoneNumber: string,
-    workerPhoneNumber: string,
-    problemDescription: string,
-    price: number,
-    paymentMethod: "Cash" | "Online" | "Not Selected",
-    paymentStatus: "Pending" | "Paid" | "Refunded",
-    bookingStatus: "Pending" | "Accepted" | "Cancelled" | "In Progress" | "Completed"
-    rejectReason: string,
-    customerRating: number,
-    customerReview: string,
-    otp: string
-
+export interface IBookingData {
+    customerAuthId: string;
+    workerAuthId: string;
+    service: string[];
+    bookingDate: string;
+    bookingTime: string;
+    customerAddress: string;
+    customerPhoneNumber: string;
+    workerPhoneNumber: string;
+    problemDescription: string;
+    price: number;
+    paymentMethod?: "Cash" | "Online" | "Not Selected";
+    paymentStatus?: "Pending" | "Paid" | "Refunded";
+    bookingStatus?: "Pending" | "Accepted" | "Cancelled" | "In Progress" | "Completed";
+    rejectReason?: string;
+    customerRating?: number;
+    customerReview?: string;
+    otp?: string;
 }
 
 const bookingSchema = new mongoose.Schema<IBookingData>({
